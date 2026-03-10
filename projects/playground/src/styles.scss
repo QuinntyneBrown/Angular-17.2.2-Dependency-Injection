@@ -1,0 +1,31 @@
+@use '@angular/material' as mat;
+
+$spacex-primary: mat.define-palette(mat.$cyan-palette, 400, 200, 700);
+$spacex-accent: mat.define-palette(mat.$red-palette, 400, 200, 700);
+$spacex-warn: mat.define-palette(mat.$orange-palette);
+
+$spacex-dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $spacex-primary,
+    accent: $spacex-accent,
+    warn: $spacex-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.core();
+
+.spacex-dark-theme {
+  @include mat.all-component-themes($spacex-dark-theme);
+  background-color: #0d0d1a;
+  color: #ffffff;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #0d0d1a;
+  color: #ffffff;
+}
