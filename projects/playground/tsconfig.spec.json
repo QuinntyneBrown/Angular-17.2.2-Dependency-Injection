@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "types": ["jest"],
+    "paths": {
+      "@spacex/components": [
+        "../../projects/components/src/public-api.ts"
+      ],
+      "@spacex/components/*": [
+        "../../projects/components/src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}
