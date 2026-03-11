@@ -30,7 +30,7 @@
         "test": {
           "builder": "@angular-builders/jest:run",
           "options": {
-            "configPath": "projects/components/jest.config.js"
+            "configPath": "jest.config.js"
           }
         }
       }
@@ -116,7 +116,7 @@
         "test": {
           "builder": "@angular-builders/jest:run",
           "options": {
-            "configPath": "projects/playground/jest.config.js"
+            "configPath": "jest.config.js"
           }
         }
       }

@@ -1,23 +1,26 @@
+const path = require('path');
+
 module.exports = {
   displayName: 'playground',
-  preset: 'jest-preset-angular',
-  setupFilesAfterEnv: ['../../setup-jest.ts'],
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',
       {
-        tsconfig: '<rootDir>/tsconfig.spec.json',
+        tsconfig: path.join(__dirname, 'tsconfig.spec.json'),
         stringifyContentPathRegex: '\\.(html|svg)$',
       },
     ],
   },
-  globalSetup: 'jest-preset-angular/global-setup',
   testEnvironment: 'jsdom',
-  collectCoverageFrom: ['src/**/*.ts', '!src/main.ts'],
-  coverageDirectory: '../../coverage/playground',
-  testMatch: ['<rootDir>/src/**/*.spec.ts'],
+  collectCoverageFrom: [
+    path.join(__dirname, 'src/**/*.ts'),
+    '!' + path.join(__dirname, 'src/main.ts'),
+  ],
+  coverageDirectory: path.join(__dirname, '../../coverage/playground'),
+  roots: [path.join(__dirname, 'src')],
+  testMatch: ['**/*.spec.ts'],
   moduleNameMapper: {
-    '^@spacex/components$': '<rootDir>/../../projects/components/src/public-api.ts',
-    '^@spacex/components/(.*)$': '<rootDir>/../../projects/components/src/$1',
+    '^@spacex/components$': path.join(__dirname, '../components/src/public-api.ts'),
+    '^@spacex/components/(.*)$': path.join(__dirname, '../components/src/$1'),
   },
 };
